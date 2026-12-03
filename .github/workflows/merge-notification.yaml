@@ -1,8 +1,7 @@
 name: Discord PR Notification
 
 on:
-  # Webhook Secret を使うため base 側の workflow を実行する。PR のコードは checkout しない
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, closed]
 
@@ -11,8 +10,11 @@ permissions: {}
 
 jobs:
   notify:
-    # 作成時と、マージされたクローズ時だけ通知する
-    if: github.event.action == 'opened' || (github.event.action == 'closed' && github.event.pull_request.merged == true)
+    # Webhook Secret を使える同一リポジトリの PR を作成・マージしたときに通知する
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action == 'opened' ||
+       (github.event.action == 'closed' && github.event.pull_request.merged == true))
     runs-on: ubuntu-latest
     steps:
       - name: Send Discord notification
