@@ -22,7 +22,7 @@ public class PlayerController : MonoBehaviour
         rb.freezeRotation = true;
 
         // Inspectorで設定した値を当たり判定に反映
-        circleCollider.radius = collisionRadius;
+        circleCollider.radius += collisionRadius;
     }
 
     private void Update()
